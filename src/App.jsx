@@ -2,6 +2,7 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import MainLayout from './layouts/MainLayout'
 import Applications from './pages/Applications'
+import Dashboard from './pages/Dashboard'
 import { ApplicationProvider } from './context/ApplicationContext'
 
 function ComingSoon({ title }) {
@@ -21,8 +22,7 @@ function App() {
 
           <Route element={<MainLayout />}>
 
-            <Route index element={<Applications />} />
-
+          <Route index element={<Dashboard />} />
             <Route
               path="applications"
               element={<Applications />}
