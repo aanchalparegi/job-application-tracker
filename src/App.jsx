@@ -2,6 +2,7 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import MainLayout from './layouts/MainLayout'
 import Applications from './pages/Applications'
+import { ApplicationProvider } from './context/ApplicationContext'
 
 function ComingSoon({ title }) {
   return (
@@ -14,52 +15,54 @@ function ComingSoon({ title }) {
 
 function App() {
   return (
-    <BrowserRouter>
-      <Routes>
+    <ApplicationProvider>
+      <BrowserRouter>
+        <Routes>
 
-        <Route element={<MainLayout />}>
+          <Route element={<MainLayout />}>
 
-          <Route index element={<Applications />} />
+            <Route index element={<Applications />} />
 
-          <Route
-            path="applications"
-            element={<Applications />}
-          />
+            <Route
+              path="applications"
+              element={<Applications />}
+            />
 
-          <Route
-            path="pipeline"
-            element={<ComingSoon title="Pipeline" />}
-          />
+            <Route
+              path="pipeline"
+              element={<ComingSoon title="Pipeline" />}
+            />
 
-          <Route
-            path="calendar"
-            element={<ComingSoon title="Calendar" />}
-          />
+            <Route
+              path="calendar"
+              element={<ComingSoon title="Calendar" />}
+            />
 
-          <Route
-            path="analytics"
-            element={<ComingSoon title="Analytics" />}
-          />
+            <Route
+              path="analytics"
+              element={<ComingSoon title="Analytics" />}
+            />
 
-          <Route
-            path="resume-lab"
-            element={<ComingSoon title="Resume Lab" />}
-          />
+            <Route
+              path="resume-lab"
+              element={<ComingSoon title="Resume Lab" />}
+            />
 
-          <Route
-            path="settings"
-            element={<ComingSoon title="Settings" />}
-          />
+            <Route
+              path="settings"
+              element={<ComingSoon title="Settings" />}
+            />
 
-          <Route
-            path="*"
-            element={<ComingSoon title="Page not found" />}
-          />
+            <Route
+              path="*"
+              element={<ComingSoon title="Page not found" />}
+            />
 
-        </Route>
+          </Route>
 
-      </Routes>
-    </BrowserRouter>
+        </Routes>
+      </BrowserRouter>
+    </ApplicationProvider>
   )
 }
 

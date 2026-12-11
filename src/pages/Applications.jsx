@@ -1,21 +1,10 @@
-import { useState, useEffect } from "react";
-function App() {
-const [applications, setApplications] = useState([]);
-const [isLoaded, setIsLoaded] = useState(false);
-  useEffect(() => {
-  const savedApplications = localStorage.getItem("applications");
 
-  if (savedApplications) {
-    setApplications(JSON.parse(savedApplications));
-  }
+import { useState } from 'react'
+import { useApplications } from '../context/ApplicationContext'
 
-  setIsLoaded(true);
-}, []);
-useEffect(() => {
-  if (isLoaded) {
-    localStorage.setItem("applications", JSON.stringify(applications));
-  }
-}, [applications, isLoaded]);
+function Applications() {
+  const { applications, setApplications } = useApplications()
+
   const [showForm, setShowForm] = useState(false);
   const [jobTitle, setJobTitle] = useState("");
   const [company, setCompany] = useState("");
@@ -397,4 +386,4 @@ const deleteApplication = (idToDelete) => {
   );
 }
 
-export default App;
+export default Applications;
