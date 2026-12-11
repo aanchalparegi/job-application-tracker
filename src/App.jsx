@@ -12,6 +12,7 @@ import Applications from './pages/Applications'
 import Pipeline from './pages/Pipeline'
 import Calendar from './pages/Calendar'
 import Analytics from './pages/Analytics'
+import ResumeLab from './pages/ResumeLab'
 
 import {
   ApplicationProvider,
@@ -70,11 +71,9 @@ function App() {
                 element={<Analytics />}
               />
 
-              <Route
-                path="resume-lab"
-                element={
-                  <ComingSoon title="Resume Lab" />
-                }
+             <Route
+              path="resume-lab"
+              element={<ResumeLab />}
               />
 
               <Route

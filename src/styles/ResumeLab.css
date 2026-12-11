@@ -1,0 +1,1864 @@
+
+/* ========================================
+   RESUME LAB - BASE LAYOUT
+======================================== */
+
+.cf-resume-lab-page {
+  --rl-primary: #4f46e5;
+  --rl-text: #0f172a;
+  --rl-muted: #64748b;
+  --rl-border: #e2e8f0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  min-width: 0;
+  color: var(--rl-text);
+}
+
+.cf-resume-lab-page * {
+  box-sizing: border-box;
+}
+
+.cf-resume-lab-page button,
+.cf-resume-lab-page input,
+.cf-resume-lab-page textarea {
+  font-family: inherit;
+}
+
+.cf-resume-lab-page button {
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.cf-resume-lab-page button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cf-resume-lab-page h1,
+.cf-resume-lab-page h2,
+.cf-resume-lab-page h3,
+.cf-resume-lab-page h4,
+.cf-resume-lab-page p {
+  margin: 0;
+}
+
+.cf-resume-lab-page p {
+  line-height: 1.6;
+}
+
+/* ========================================
+   PAGE HEADER
+======================================== */
+
+.cf-resume-lab-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.cf-resume-lab-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.cf-resume-lab-heading-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  background: #e0e7ff;
+  color: #4f46e5;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.cf-resume-lab-heading h1 {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+  margin-bottom: 6px;
+}
+
+.cf-resume-lab-heading p {
+  font-size: 14px;
+  color: #64748b;
+}
+
+.cf-resume-reset-button,
+.cf-analysis-download-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: white;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  padding: 12px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cf-resume-reset-button:hover:not(:disabled),
+.cf-analysis-download-button:hover {
+  background: #eef2ff;
+  border-color: #a5b4fc;
+  color: #4f46e5;
+}
+
+/* ========================================
+   ENGINE INFORMATION BANNER
+======================================== */
+
+.cf-resume-engine-banner {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 24px;
+  background: linear-gradient(
+    120deg,
+    #312e81,
+    #4f46e5,
+    #6366f1
+  );
+  border-radius: 16px;
+  color: white;
+}
+
+.cf-resume-engine-icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 14px;
+  flex-shrink: 0;
+}
+
+.cf-resume-engine-content {
+  flex: 1;
+}
+
+.cf-resume-engine-content h3 {
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+.cf-resume-engine-content p {
+  font-size: 13px;
+  color: #e0e7ff;
+}
+
+.cf-resume-engine-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cf-resume-engine-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #86efac;
+}
+
+/* ========================================
+   FEATURE CARDS
+======================================== */
+
+.cf-resume-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.cf-resume-feature-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  padding: 18px;
+  border-radius: 13px;
+}
+
+.cf-resume-feature-icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.cf-resume-feature-icon.purple {
+  background: #eef2ff;
+  color: #6366f1;
+}
+
+.cf-resume-feature-icon.blue {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.cf-resume-feature-icon.amber {
+  background: #fffbeb;
+  color: #d97706;
+}
+
+.cf-resume-feature-icon.green {
+  background: #f0fdf4;
+  color: #16a34a;
+}
+
+.cf-resume-feature-card h3 {
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.cf-resume-feature-card p {
+  font-size: 12px;
+  color: #64748b;
+}
+
+/* ========================================
+   WORKFLOW STEPS
+======================================== */
+
+.cf-resume-workflow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+}
+
+.cf-resume-workflow-step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.cf-workflow-number {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #f1f5f9;
+  color: #64748b;
+  font-size: 15px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.cf-workflow-number.active {
+  background: #4f46e5;
+  color: white;
+}
+
+.cf-workflow-number.completed {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.cf-resume-workflow-step strong {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.cf-resume-workflow-step div > span {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.cf-workflow-arrow {
+  color: #cbd5e1;
+  flex-shrink: 0;
+}
+
+/* ========================================
+   INPUT PANELS
+======================================== */
+
+.cf-resume-input-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.cf-resume-upload-panel,
+.cf-job-description-panel,
+.cf-match-score-panel,
+.cf-skills-analysis-panel,
+.cf-resume-recommendations-panel {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 24px;
+  min-width: 0;
+}
+
+.cf-resume-panel-header {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 24px;
+}
+
+.cf-resume-panel-icon {
+  width: 46px;
+  height: 46px;
+  background: #eef2ff;
+  color: #6366f1;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.cf-resume-panel-header h2 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.cf-resume-panel-header p {
+  font-size: 13px;
+  color: #64748b;
+}
+
+/* ========================================
+   RESUME DROPZONE
+======================================== */
+
+.cf-resume-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 330px;
+  padding: 28px 20px;
+  border: 2px dashed #c7d2fe;
+  background: #fafaff;
+  border-radius: 14px;
+  text-align: center;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.cf-resume-dropzone:hover,
+.cf-resume-dropzone-active {
+  background: #eef2ff;
+  border-color: #6366f1;
+}
+
+.cf-resume-upload-icon {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: #e0e7ff;
+  color: #6366f1;
+  display: grid;
+  place-items: center;
+  margin-bottom: 22px;
+}
+
+.cf-resume-dropzone h3 {
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.cf-resume-dropzone p {
+  font-size: 13px;
+  color: #64748b;
+  margin-bottom: 20px;
+}
+
+.cf-resume-browse-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 22px;
+  border: none;
+  background: #4f46e5;
+  color: white;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cf-resume-browse-button:hover {
+  background: #4338ca;
+}
+
+.cf-resume-file-requirements {
+  font-size: 12px;
+  color: #64748b;
+  margin-top: 18px;
+}
+
+/* ========================================
+   RESUME PROCESSING STATE
+======================================== */
+
+.cf-resume-processing {
+  min-height: 330px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: #f8fafc;
+  border-radius: 14px;
+  gap: 14px;
+  padding: 20px;
+}
+
+.cf-resume-spinner {
+  color: #6366f1;
+  animation: cf-resume-spin 1s linear infinite;
+}
+
+@keyframes cf-resume-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.cf-resume-processing h3 {
+  font-size: 17px;
+}
+
+.cf-resume-processing p {
+  color: #64748b;
+  font-size: 13px;
+}
+
+/* ========================================
+   SUCCESSFUL RESUME UPLOAD
+======================================== */
+
+.cf-resume-upload-success {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cf-resume-file-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid #bbf7d0;
+  background: #f0fdf4;
+  border-radius: 12px;
+}
+
+.cf-resume-file-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 12px;
+  background: white;
+  color: #16a34a;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.cf-resume-file-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.cf-resume-file-info h3 {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  margin-bottom: 5px;
+}
+
+.cf-resume-file-info p {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.cf-resume-success-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #15803d;
+  font-size: 11px;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.cf-resume-remove-button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #dc2626;
+  flex-shrink: 0;
+}
+
+.cf-resume-remove-button:hover {
+  background: #fee2e2;
+}
+
+.cf-resume-file-stats {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(85px, 1fr)
+  );
+  gap: 12px;
+}
+
+.cf-resume-file-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 18px 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.cf-resume-file-stat strong {
+  font-size: 23px;
+  color: #4f46e5;
+}
+
+.cf-resume-file-stat span {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.cf-resume-file-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.cf-resume-preview-button,
+.cf-resume-replace-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  color: #475569;
+  padding: 10px 13px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.cf-resume-preview-button:hover,
+.cf-resume-replace-button:hover {
+  background: #eef2ff;
+  color: #4f46e5;
+  border-color: #a5b4fc;
+}
+
+.cf-resume-text-preview {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.cf-resume-text-preview h4 {
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.cf-resume-text-preview pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow-y: auto;
+  max-height: 320px;
+  margin: 0;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.8;
+  color: #475569;
+}
+
+/* ========================================
+   PRIVACY AND ERROR MESSAGES
+======================================== */
+
+.cf-resume-privacy-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 14px;
+  margin-top: 20px;
+  background: #f8fafc;
+  border-radius: 9px;
+  color: #64748b;
+}
+
+.cf-resume-privacy-note svg {
+  flex-shrink: 0;
+  color: #6366f1;
+  margin-top: 2px;
+}
+
+.cf-resume-privacy-note p {
+  font-size: 12px;
+}
+
+.cf-resume-error-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  border-radius: 9px;
+  padding: 13px;
+  font-size: 13px;
+  margin-top: 14px;
+}
+
+.cf-resume-error-message svg {
+  flex-shrink: 0;
+}
+
+/* ========================================
+   JOB DESCRIPTION FORM
+======================================== */
+
+.cf-job-information-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.cf-resume-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.cf-resume-form-group label,
+.cf-job-description-toolbar label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.cf-resume-form-group label svg,
+.cf-job-description-toolbar label svg {
+  color: #64748b;
+}
+
+.cf-resume-form-group label span {
+  font-size: 10px;
+  font-weight: 400;
+  color: #64748b;
+}
+
+.cf-resume-form-group input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: white;
+  color: #0f172a;
+  font-size: 13px;
+  outline: none;
+}
+
+.cf-resume-form-group input:focus,
+.cf-job-description-textarea:focus {
+  border-color: #818cf8;
+  box-shadow: 0 0 0 3px #eef2ff;
+}
+
+.cf-resume-form-group input::placeholder,
+.cf-job-description-textarea::placeholder {
+  color: #94a3b8;
+}
+
+.cf-job-description-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.cf-resume-required {
+  color: #dc2626;
+}
+
+.cf-job-clear-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  color: #64748b;
+  font-size: 12px;
+  padding: 6px;
+}
+
+.cf-job-clear-button:hover:not(:disabled) {
+  color: #dc2626;
+}
+
+.cf-job-textarea-wrapper {
+  width: 100%;
+}
+
+.cf-job-description-textarea {
+  display: block;
+  width: 100%;
+  min-height: 270px;
+  resize: vertical;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 16px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #334155;
+  background: white;
+  outline: none;
+}
+
+.cf-job-description-counter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  color: #64748b;
+  margin-top: 12px;
+}
+
+.cf-job-word-count {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cf-job-validation-success {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #15803d;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 9px;
+  padding: 12px;
+  margin-top: 14px;
+  font-size: 12px;
+}
+
+.cf-job-description-tip,
+.cf-skills-improvement-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: #eef2ff;
+  border-radius: 10px;
+  padding: 16px;
+  margin-top: 20px;
+  color: #4338ca;
+}
+
+.cf-job-description-tip svg,
+.cf-skills-improvement-tip svg {
+  flex-shrink: 0;
+}
+
+.cf-job-description-tip strong,
+.cf-skills-improvement-tip strong {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.cf-job-description-tip p,
+.cf-skills-improvement-tip p {
+  font-size: 12px;
+}
+
+/* ========================================
+   ANALYZE ACTION PANEL
+======================================== */
+
+.cf-resume-analyze-panel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 24px;
+}
+
+.cf-resume-analyze-info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.cf-resume-analyze-icon {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  background: #eef2ff;
+  color: #6366f1;
+  flex-shrink: 0;
+}
+
+.cf-resume-analyze-info h3 {
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+
+.cf-resume-analyze-info p {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.cf-resume-analyze-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #4f46e5;
+  color: white;
+  padding: 15px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cf-resume-analyze-button:hover:not(:disabled) {
+  background: #4338ca;
+}
+
+/* ========================================
+   EMPTY ANALYSIS STATE
+======================================== */
+
+.cf-resume-results-container {
+  min-width: 0;
+  scroll-margin-top: 24px;
+}
+
+.cf-analysis-empty-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  min-height: 300px;
+  padding: 40px 24px;
+}
+
+.cf-analysis-empty-icon {
+  width: 92px;
+  height: 92px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #eef2ff;
+  color: #818cf8;
+  margin-bottom: 22px;
+}
+
+.cf-analysis-empty-panel h2 {
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.cf-analysis-empty-panel p {
+  max-width: 540px;
+  font-size: 14px;
+  color: #64748b;
+}
+
+.cf-analysis-empty-features {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.cf-analysis-empty-features span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 13px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.cf-analysis-empty-features svg {
+  color: #6366f1;
+}
+
+/* ========================================
+   ANALYSIS RESULTS HEADER
+======================================== */
+
+.cf-resume-analysis-results {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.cf-analysis-results-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.cf-analysis-results-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.cf-analysis-results-icon {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  background: #e0e7ff;
+  color: #4f46e5;
+  flex-shrink: 0;
+}
+
+.cf-analysis-results-heading h2 {
+  font-size: 23px;
+  margin-bottom: 5px;
+}
+
+.cf-analysis-results-heading p {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.cf-analysis-summary-panel {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 22px;
+}
+
+.cf-analysis-summary-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.cf-analysis-summary-item svg {
+  color: #6366f1;
+  flex-shrink: 0;
+}
+
+.cf-analysis-summary-item div {
+  min-width: 0;
+}
+
+.cf-analysis-summary-item span {
+  display: block;
+  font-size: 11px;
+  color: #64748b;
+  margin-bottom: 6px;
+}
+
+.cf-analysis-summary-item strong {
+  display: block;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.cf-analysis-method-note,
+.cf-resume-limitations {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid #c7d2fe;
+  background: #eef2ff;
+  border-radius: 12px;
+  color: #4338ca;
+}
+
+.cf-analysis-method-note svg,
+.cf-resume-limitations svg {
+  flex-shrink: 0;
+}
+
+.cf-analysis-method-note strong,
+.cf-resume-limitations strong {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.cf-analysis-method-note p,
+.cf-resume-limitations p {
+  font-size: 12px;
+}
+
+.cf-resume-limitations p + p {
+  margin-top: 8px;
+}
+
+.cf-analysis-results-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr);
+  gap: 24px;
+  align-items: start;
+}
+
+/* ========================================
+   MATCH SCORE
+======================================== */
+
+.cf-match-score-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 10px 0 24px;
+}
+
+.cf-match-score-circle {
+  position: relative;
+  width: 220px;
+  max-width: 100%;
+  aspect-ratio: 1;
+}
+
+.cf-match-score-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cf-match-score-progress {
+  transition: stroke-dashoffset 0.7s ease,
+    stroke 0.3s ease;
+}
+
+.cf-match-score-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+}
+
+.cf-match-score-center strong {
+  font-size: 46px;
+  font-weight: 750;
+  letter-spacing: -2px;
+}
+
+.cf-match-score-center span {
+  font-size: 12px;
+  color: #64748b;
+  margin-top: 5px;
+}
+
+.cf-match-score-label,
+.cf-match-score-pending {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 30px;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  margin-top: 16px;
+}
+
+.cf-match-score-pending {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.cf-match-score-description {
+  max-width: 330px;
+  color: #64748b;
+  font-size: 13px;
+  margin-top: 16px !important;
+}
+
+.cf-match-score-guide {
+  border-top: 1px solid #e2e8f0;
+  padding-top: 20px;
+}
+
+.cf-match-score-guide h3 {
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.cf-score-guide-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 15px;
+  font-size: 12px;
+  color: #475569;
+}
+
+.cf-score-guide-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.cf-score-guide-row strong {
+  margin-left: auto;
+  color: #334155;
+}
+
+.cf-match-score-disclaimer {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 14px;
+  background: #f8fafc;
+  border-radius: 9px;
+  color: #64748b;
+  margin-top: 20px;
+}
+
+.cf-match-score-disclaimer svg {
+  flex-shrink: 0;
+}
+
+.cf-match-score-disclaimer p {
+  font-size: 11px;
+}
+
+/* ========================================
+   SKILLS ANALYSIS
+======================================== */
+
+.cf-skills-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.cf-skills-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 9px;
+  padding: 18px 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+
+.cf-skills-stat-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+}
+
+.cf-skills-stat-icon.matched {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.cf-skills-stat-icon.missing {
+  background: #fef3c7;
+  color: #d97706;
+}
+
+.cf-skills-stat-icon.coverage {
+  background: #e0e7ff;
+  color: #6366f1;
+}
+
+.cf-skills-stat strong {
+  font-size: 27px;
+  color: #0f172a;
+}
+
+.cf-skills-stat > span {
+  font-size: 11px;
+  color: #64748b;
+}
+
+.cf-skills-coverage {
+  margin-top: 24px;
+  padding: 18px;
+  background: #f8fafc;
+  border-radius: 12px;
+}
+
+.cf-skills-coverage-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.cf-skills-coverage-header strong {
+  color: #4f46e5;
+}
+
+.cf-skills-progress-track {
+  width: 100%;
+  height: 10px;
+  background: #e2e8f0;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.cf-skills-progress-fill {
+  height: 100%;
+  background: #6366f1;
+  border-radius: 20px;
+  transition: width 0.5s ease;
+}
+
+.cf-skills-coverage p {
+  color: #64748b;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.cf-skills-section {
+  padding-top: 24px;
+  margin-top: 24px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.cf-skills-section-header {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.cf-skills-section-header h3 {
+  font-size: 15px;
+}
+
+.cf-matched-skills-icon {
+  color: #16a34a;
+}
+
+.cf-missing-skills-icon {
+  color: #d97706;
+}
+
+.cf-skills-count {
+  margin-left: auto;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.cf-skills-count.matched {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.cf-skills-count.missing {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.cf-skills-section-description {
+  font-size: 12px;
+  color: #64748b;
+  margin-top: 8px !important;
+  margin-bottom: 15px !important;
+}
+
+.cf-skills-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.cf-skill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 11px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.cf-skill-tag svg {
+  flex-shrink: 0;
+}
+
+.cf-skill-tag.matched {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #15803d;
+}
+
+.cf-skill-tag.missing {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #b45309;
+}
+
+.cf-skills-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 24px;
+  border: 1px dashed #e2e8f0;
+  border-radius: 10px;
+  color: #64748b;
+  text-align: center;
+}
+
+.cf-skills-empty p {
+  font-size: 12px;
+}
+
+/* ========================================
+   RECOMMENDATION SUMMARY
+======================================== */
+
+.cf-recommendation-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.cf-recommendation-summary-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 9px;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.cf-recommendation-summary-item.high {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.cf-recommendation-summary-item.medium {
+  background: #fffbeb;
+  color: #d97706;
+}
+
+.cf-recommendation-summary-item.low {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.cf-recommendation-summary-item strong {
+  font-size: 28px;
+}
+
+.cf-recommendation-summary-item span {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* ========================================
+   RECOMMENDATION CARDS
+======================================== */
+
+.cf-recommendations-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cf-recommendation-card {
+  padding: 22px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.cf-recommendation-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin-bottom: 16px;
+}
+
+.cf-recommendation-number {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  background: #eef2ff;
+  color: #4f46e5;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.cf-recommendation-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.cf-recommendation-title h3 {
+  font-size: 15px;
+  margin-bottom: 5px;
+}
+
+.cf-recommendation-category {
+  color: #64748b;
+  font-size: 11px;
+}
+
+.cf-recommendation-priority {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cf-recommendation-description {
+  color: #475569;
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.cf-recommendation-actions {
+  margin-top: 18px;
+}
+
+.cf-recommendation-actions h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #334155;
+}
+
+.cf-recommendation-actions h4 svg {
+  color: #6366f1;
+}
+
+.cf-recommendation-actions ul {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+}
+
+.cf-recommendation-actions li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 13px;
+  color: #475569;
+  line-height: 1.6;
+}
+
+.cf-recommendation-actions li svg {
+  color: #6366f1;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.cf-recommendation-example {
+  margin-top: 18px;
+  padding: 16px;
+  border-left: 3px solid #818cf8;
+  background: #f8fafc;
+  border-radius: 0 9px 9px 0;
+}
+
+.cf-recommendation-example-header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: #4f46e5;
+  margin-bottom: 9px;
+}
+
+.cf-recommendation-example p {
+  color: #475569;
+  font-size: 12px;
+  font-style: italic;
+}
+
+.cf-recommendations-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  padding: 35px 20px;
+  color: #64748b;
+}
+
+.cf-recommendations-empty svg {
+  color: #818cf8;
+}
+
+.cf-recommendations-empty h3 {
+  font-size: 17px;
+  color: #334155;
+}
+
+.cf-recommendations-empty p {
+  font-size: 13px;
+}
+
+/* ========================================
+   RESUME BEST PRACTICES
+======================================== */
+
+.cf-resume-best-practices {
+  padding: 22px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  margin-top: 24px;
+}
+
+.cf-best-practices-header {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 16px;
+}
+
+.cf-best-practices-header svg {
+  color: #16a34a;
+}
+
+.cf-best-practices-header h3 {
+  font-size: 15px;
+}
+
+.cf-resume-best-practices ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 24px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.cf-resume-best-practices li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: #475569;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.cf-resume-best-practices li svg {
+  flex-shrink: 0;
+  color: #16a34a;
+  margin-top: 2px;
+}
+
+/* ========================================
+   PAGE FOOTERS
+======================================== */
+
+.cf-analysis-privacy-footer,
+.cf-resume-lab-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #64748b;
+  font-size: 12px;
+  text-align: center;
+  padding: 8px 0;
+}
+
+.cf-analysis-privacy-footer svg,
+.cf-resume-lab-footer svg {
+  color: #16a34a;
+  flex-shrink: 0;
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+.cf-resume-lab-page button:focus-visible {
+  outline: 3px solid #818cf8;
+  outline-offset: 3px;
+}
+
+.cf-resume-lab-page textarea:focus-visible,
+.cf-resume-lab-page input:focus-visible {
+  outline: 2px solid #818cf8;
+  outline-offset: 1px;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 1400px) {
+
+  .cf-resume-feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cf-analysis-summary-panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 1100px) {
+
+  .cf-resume-input-grid,
+  .cf-analysis-results-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cf-resume-engine-banner {
+    flex-wrap: wrap;
+  }
+
+  .cf-resume-engine-badge {
+    margin-left: 72px;
+  }
+
+}
+
+@media (max-width: 768px) {
+
+  .cf-resume-lab-page {
+    gap: 18px;
+  }
+
+  .cf-resume-lab-header,
+  .cf-analysis-results-header,
+  .cf-resume-analyze-panel {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cf-resume-lab-heading h1 {
+    font-size: 25px;
+  }
+
+  .cf-resume-workflow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .cf-workflow-arrow {
+    display: none;
+  }
+
+  .cf-resume-upload-panel,
+  .cf-job-description-panel,
+  .cf-match-score-panel,
+  .cf-skills-analysis-panel,
+  .cf-resume-recommendations-panel {
+    padding: 18px;
+  }
+
+  .cf-resume-engine-banner {
+    padding: 18px;
+  }
+
+  .cf-resume-engine-badge {
+    margin-left: 0;
+  }
+
+  .cf-resume-best-practices ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cf-recommendation-header {
+    flex-wrap: wrap;
+  }
+
+  .cf-recommendation-priority {
+    margin-left: 51px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .cf-resume-feature-grid,
+  .cf-job-information-grid,
+  .cf-analysis-summary-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cf-resume-feature-card {
+    padding: 15px;
+  }
+
+  .cf-resume-lab-heading-icon {
+    width: 46px;
+    height: 46px;
+  }
+
+  .cf-resume-lab-heading h1 {
+    font-size: 22px;
+  }
+
+  .cf-resume-panel-header h2 {
+    font-size: 16px;
+  }
+
+  .cf-resume-dropzone {
+    min-height: 280px;
+    padding: 20px 12px;
+  }
+
+  .cf-resume-file-card {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .cf-skills-stat-grid,
+  .cf-recommendation-summary {
+    gap: 7px;
+  }
+
+  .cf-skills-stat,
+  .cf-recommendation-summary-item {
+    padding: 12px 5px;
+  }
+
+  .cf-skills-stat strong,
+  .cf-recommendation-summary-item strong {
+    font-size: 22px;
+  }
+
+  .cf-skills-stat > span,
+  .cf-recommendation-summary-item span {
+    font-size: 10px;
+  }
+
+  .cf-recommendation-card {
+    padding: 15px;
+  }
+
+  .cf-job-description-counter {
+    flex-wrap: wrap;
+  }
+
+  .cf-resume-file-actions button {
+    flex: 1 1 100%;
+  }
+
+  .cf-analysis-empty-panel h2 {
+    font-size: 17px;
+  }
+
+  .cf-match-score-circle {
+    width: 190px;
+  }
+
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .cf-resume-lab-page *,
+  .cf-resume-lab-page *::before,
+  .cf-resume-lab-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+}
