@@ -1,10 +1,15 @@
 
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
+
 import MainLayout from './layouts/MainLayout'
-import Applications from './pages/Applications'
+
 import Dashboard from './pages/Dashboard'
-import { ApplicationProvider } from './context/ApplicationContext'
+import Applications from './pages/Applications'
 import Pipeline from './pages/Pipeline'
+import Calendar from './pages/Calendar'
+
+import { ApplicationProvider } from './context/ApplicationContext'
+import { EventProvider } from './context/EventContext'
 
 function ComingSoon({ title }) {
   return (
@@ -18,48 +23,57 @@ function ComingSoon({ title }) {
 function App() {
   return (
     <ApplicationProvider>
-      <BrowserRouter>
-        <Routes>
+      <EventProvider>
+        <BrowserRouter>
+          <Routes>
 
-          <Route element={<MainLayout />}>
+            <Route element={<MainLayout />}>
 
-          <Route index element={<Dashboard />} />
-            <Route
-              path="applications"
-              element={<Applications />}
-            />
+              <Route
+                index
+                element={<Dashboard />}
+              />
 
-            <Route path="pipeline" element={<Pipeline />} />
+              <Route
+                path="applications"
+                element={<Applications />}
+              />
 
-            <Route
-              path="calendar"
-              element={<ComingSoon title="Calendar" />}
-            />
+              <Route
+                path="pipeline"
+                element={<Pipeline />}
+              />
 
-            <Route
-              path="analytics"
-              element={<ComingSoon title="Analytics" />}
-            />
+              <Route
+                path="calendar"
+                element={<Calendar />}
+              />
 
-            <Route
-              path="resume-lab"
-              element={<ComingSoon title="Resume Lab" />}
-            />
+              <Route
+                path="analytics"
+                element={<ComingSoon title="Analytics" />}
+              />
 
-            <Route
-              path="settings"
-              element={<ComingSoon title="Settings" />}
-            />
+              <Route
+                path="resume-lab"
+                element={<ComingSoon title="Resume Lab" />}
+              />
 
-            <Route
-              path="*"
-              element={<ComingSoon title="Page not found" />}
-            />
+              <Route
+                path="settings"
+                element={<ComingSoon title="Settings" />}
+              />
 
-          </Route>
+              <Route
+                path="*"
+                element={<ComingSoon title="Page Not Found" />}
+              />
 
-        </Routes>
-      </BrowserRouter>
+            </Route>
+
+          </Routes>
+        </BrowserRouter>
+      </EventProvider>
     </ApplicationProvider>
   )
 }
