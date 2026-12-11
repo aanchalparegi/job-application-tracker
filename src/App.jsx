@@ -4,6 +4,7 @@ import MainLayout from './layouts/MainLayout'
 import Applications from './pages/Applications'
 import Dashboard from './pages/Dashboard'
 import { ApplicationProvider } from './context/ApplicationContext'
+import Pipeline from './pages/Pipeline'
 
 function ComingSoon({ title }) {
   return (
@@ -28,10 +29,7 @@ function App() {
               element={<Applications />}
             />
 
-            <Route
-              path="pipeline"
-              element={<ComingSoon title="Pipeline" />}
-            />
+            <Route path="pipeline" element={<Pipeline />} />
 
             <Route
               path="calendar"

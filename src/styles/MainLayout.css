@@ -28,3 +28,6 @@
     padding: 16px;
   }
 }
+.cf-main-content {
+  min-width: 0;
+}
