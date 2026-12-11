@@ -1,0 +1,30 @@
+
+.cf-layout {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background: #f1f5f9;
+}
+
+.cf-main-content {
+  flex: 1;
+  min-width: 0;
+  padding: 30px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .cf-layout {
+    flex-direction: column;
+  }
+
+  .cf-sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+  }
+
+  .cf-main-content {
+    padding: 16px;
+  }
+}
