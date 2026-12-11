@@ -150,7 +150,10 @@ const deleteApplication = (idToDelete) => {
   return (
   <div className="app-container">
     <h1>Job Application Tracker</h1>
-      <div className="dashboard">
+
+<p>Track your job applications in one place.</p>
+
+<div className="dashboard">
   <h2>Dashboard</h2>
 
   <div className="dashboard-cards">
@@ -186,7 +189,6 @@ const deleteApplication = (idToDelete) => {
   </div>
 </div>
 
-      <p>Track your job applications in one place.</p>
 
       <button onClick={handleAddApplication}>
         Add Application
@@ -283,9 +285,18 @@ const deleteApplication = (idToDelete) => {
     </div>
   </div>
 )}
+<br></br>
 
       {/* Applications */}
-     <h2>My Applications</h2>
+    <div className="applications-header">
+  <div>
+    <br></br>
+    <h2>My Applications</h2>
+    <br></br>
+    <p>View and manage your job applications.</p>
+     <br></br>
+  </div>
+</div>
 
 <div className="filters">
   <input
@@ -316,56 +327,71 @@ const deleteApplication = (idToDelete) => {
     <option value="Low">Low</option>
   </select>
 </div>
+<p className="results-count">
+  Showing {filteredApplications.length} application
+  {filteredApplications.length !== 1 ? "s" : ""}
+</p>
       {filteredApplications.length === 0 ? (
         <p>No applications yet.</p>
       ) : (
-      filteredApplications.map((application, index) => (  
-           <div className="application-card" key={index}>
-            <h3>{application.jobTitle}</h3>
+    filteredApplications.map((application) => (
+  <div className="application-card" key={application.id}>
+    <div className="application-card-header">
+      <div>
+        <h3>{application.jobTitle}</h3>
+        <p className="company-name">{application.company}</p>
+      </div>
+    </div>
 
-            <p>
-              <strong>Company:</strong> {application.company}
-            </p>
+    <div className="application-details">
+      <div className="detail-item">
+        <span className="detail-label">Status</span>
+        <span className={`status-badge ${application.status.toLowerCase()}`}>
+          {application.status}
+        </span>
+      </div>
 
-            <p>
-  <strong>Status:</strong>{" "}
-  <span className={`status-badge ${application.status.toLowerCase()}`}>
-    {application.status}
-  </span>
-</p>
-         <p>
-  <strong>Priority:</strong>{" "}
-  <span
-    className={`priority-badge ${(application.priority || "Medium").toLowerCase()}`}
-  >
-    {application.priority || "Medium"}
-  </span>
-</p>
- <p>
-  <strong>Application Date:</strong>{" "}
-  {application.applicationDate
-    ? new Date(application.applicationDate + "T00:00:00").toLocaleDateString(
-        "en-US",
-        {
-          year: "numeric",
-          month: "long",
-          day: "numeric",
-        }
-      )
-    : "Not provided"}
-</p>
+      <div className="detail-item">
+        <span className="detail-label">Priority</span>
+        <span
+          className={`priority-badge ${(application.priority || "Medium").toLowerCase()}`}
+        >
+          {application.priority || "Medium"}
+        </span>
+      </div>
 
-<p>
-  <strong>Notes:</strong> {application.notes || "No notes"}
-</p>
-       <button onClick={() => handleEdit(application.id)}>
-  Edit
-</button>
-           <button onClick={() => deleteApplication(application.id)}>
-  Delete
-</button>
-          </div>
-        ))
+      <div className="detail-item">
+        <span className="detail-label">Application Date</span>
+        <span className="detail-value">
+          {application.applicationDate
+            ? new Date(
+                application.applicationDate + "T00:00:00"
+              ).toLocaleDateString("en-US", {
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+              })
+            : "Not provided"}
+        </span>
+      </div>
+    </div>
+
+    <div className="application-notes">
+      <span className="detail-label">Notes</span>
+      <p>{application.notes || "No notes added."}</p>
+    </div>
+
+    <div className="application-actions">
+      <button onClick={() => handleEdit(application.id)}>
+        Edit
+      </button>
+
+      <button onClick={() => deleteApplication(application.id)}>
+        Delete
+      </button>
+    </div>
+  </div>
+))
       )}
     </div>
   );
