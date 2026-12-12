@@ -1,108 +1,124 @@
 
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { lazy, Suspense } from 'react'
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate,
+} from 'react-router-dom'
 
 import MainLayout from './layouts/MainLayout'
-import './styles/Theme.css'
-import Dashboard from './pages/Dashboard'
-import Applications from './pages/Applications'
-import Pipeline from './pages/Pipeline'
-import Calendar from './pages/Calendar'
-import Analytics from './pages/Analytics'
-import ResumeLab from './pages/ResumeLab'
-import Settings from './pages/Settings'
 
 import { ApplicationProvider } from './context/ApplicationContext'
 import { EventProvider } from './context/EventContext'
 import { SettingsProvider } from './context/SettingsContext'
 
-// ========================================
-// FALLBACK PAGE
-// ========================================
+import PageLoader from './components/PageLoader'
+import ErrorBoundary from './components/ErrorBoundary'
 
-function ComingSoon({ title }) {
+// Lazy-loaded pages
+const Dashboard = lazy(() => import('./pages/Dashboard'))
+const Applications = lazy(() => import('./pages/Applications'))
+const Pipeline = lazy(() => import('./pages/Pipeline'))
+const Calendar = lazy(() => import('./pages/Calendar'))
+const Analytics = lazy(() => import('./pages/Analytics'))
+const ResumeLab = lazy(() => import('./pages/ResumeLab'))
+const Settings = lazy(() => import('./pages/Settings'))
+
+import './styles/Theme.css'
+
+function PageWrapper({ children }) {
   return (
-    <div>
-      <h1>{title}</h1>
-
-      <p>
-        This feature is currently under development.
-      </p>
-    </div>
+    <ErrorBoundary>
+      <Suspense fallback={<PageLoader />}>
+        {children}
+      </Suspense>
+    </ErrorBoundary>
   )
 }
 
-// ========================================
-// MAIN APPLICATION
-// ========================================
-
-function App() {
+export default function App() {
   return (
-    <SettingsProvider>
+    <ErrorBoundary>
+      <SettingsProvider>
+        <ApplicationProvider>
+          <EventProvider>
+            <BrowserRouter>
+              <Routes>
+                <Route element={<MainLayout />}>
+                  <Route
+                    index
+                    element={
+                      <PageWrapper key="dashboard">
+                        <Dashboard />
+                      </PageWrapper>
+                    }
+                  />
 
-      <ApplicationProvider>
+                  <Route
+                    path="applications"
+                    element={
+                      <PageWrapper key="applications">
+                        <Applications />
+                      </PageWrapper>
+                    }
+                  />
 
-        <EventProvider>
+                  <Route
+                    path="pipeline"
+                    element={
+                      <PageWrapper key="pipeline">
+                        <Pipeline />
+                      </PageWrapper>
+                    }
+                  />
 
-          <BrowserRouter>
+                  <Route
+                    path="calendar"
+                    element={
+                      <PageWrapper key="calendar">
+                        <Calendar />
+                      </PageWrapper>
+                    }
+                  />
 
-            <Routes>
+                  <Route
+                    path="analytics"
+                    element={
+                      <PageWrapper key="analytics">
+                        <Analytics />
+                      </PageWrapper>
+                    }
+                  />
 
-              <Route element={<MainLayout />}>
+                  <Route
+                    path="resume-lab"
+                    element={
+                      <PageWrapper key="resume-lab">
+                        <ResumeLab />
+                      </PageWrapper>
+                    }
+                  />
 
-                <Route
-                  index
-                  element={<Dashboard />}
-                />
+                  <Route
+                    path="settings"
+                    element={
+                      <PageWrapper key="settings">
+                        <Settings />
+                      </PageWrapper>
+                    }
+                  />
 
-                <Route
-                  path="applications"
-                  element={<Applications />}
-                />
-
-                <Route
-                  path="pipeline"
-                  element={<Pipeline />}
-                />
-
-                <Route
-                  path="calendar"
-                  element={<Calendar />}
-                />
-
-                <Route
-                  path="analytics"
-                  element={<Analytics />}
-                />
-
-                <Route
-                  path="resume-lab"
-                  element={<ResumeLab />}
-                />
-
-                <Route
-                  path="settings"
-                  element={<Settings />}
-                />
-
-                <Route
-                  path="*"
-                  element={
-                    <ComingSoon title="Page Not Found" />
-                  }
-                />
-
-              </Route>
-
-            </Routes>
-
-          </BrowserRouter>
-
-        </EventProvider>
-
-      </ApplicationProvider>
-
-    </SettingsProvider>
+                  <Route
+                    path="*"
+                    element={<Navigate to="/" replace />}
+                  />
+                </Route>
+              </Routes>
+            </BrowserRouter>
+          </EventProvider>
+        </ApplicationProvider>
+      </SettingsProvider>
+    </ErrorBoundary>
   )
 }
-
-export default App

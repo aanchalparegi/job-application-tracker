@@ -1,0 +1,142 @@
+
+.cf-page-loader {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+}
+
+.cf-page-loader-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 360px;
+  width: 100%;
+}
+
+.cf-page-loader-icon {
+  width: 76px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eef2ff;
+  color: #6366f1;
+  border-radius: 22px;
+  margin-bottom: 24px;
+}
+
+.cf-page-loader-icon svg {
+  animation: cf-loader-spin 1s linear infinite;
+}
+
+.cf-page-loader-content h2 {
+  margin: 0 0 10px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.cf-page-loader-content p {
+  margin: 0 0 24px;
+  font-size: 15px;
+  color: #64748b;
+}
+
+.cf-page-loader-progress {
+  width: 200px;
+  height: 5px;
+  background: #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.cf-page-loader-progress span {
+  display: block;
+  width: 40%;
+  height: 100%;
+  background: #6366f1;
+  border-radius: 10px;
+  animation: cf-loader-progress 1.5s ease-in-out infinite;
+}
+
+.cf-page-loader-content small {
+  margin-top: 16px;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+/* Loading animations */
+
+@keyframes cf-loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes cf-loader-progress {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(250%);
+  }
+}
+
+/* Dark mode */
+
+html[data-theme="dark"] .cf-page-loader-icon {
+  background: #312e81;
+  color: #a5b4fc;
+}
+
+html[data-theme="dark"] .cf-page-loader-content h2 {
+  color: #f8fafc;
+}
+
+html[data-theme="dark"] .cf-page-loader-content p {
+  color: #cbd5e1;
+}
+
+html[data-theme="dark"] .cf-page-loader-progress {
+  background: #334155;
+}
+
+html[data-theme="dark"] .cf-page-loader-progress span {
+  background: #818cf8;
+}
+
+/* Accessibility: reduced motion */
+
+html.cf-reduce-motion .cf-page-loader-icon svg,
+html.cf-reduce-motion .cf-page-loader-progress span {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cf-page-loader-icon svg,
+  .cf-page-loader-progress span {
+    animation: none;
+  }
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+  .cf-page-loader {
+    min-height: 50vh;
+    padding: 20px;
+  }
+
+  .cf-page-loader-content h2 {
+    font-size: 21px;
+  }
+
+  .cf-page-loader-icon {
+    width: 64px;
+    height: 64px;
+  }
+}

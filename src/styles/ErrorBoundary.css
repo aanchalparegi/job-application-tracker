@@ -1,0 +1,182 @@
+
+.cf-error-boundary {
+  min-height: 65vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+}
+
+.cf-error-boundary-content {
+  width: 100%;
+  max-width: 540px;
+  padding: 40px;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+}
+
+.cf-error-boundary-icon {
+  width: 82px;
+  height: 82px;
+  margin: 0 auto 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fef2f2;
+  color: #dc2626;
+  border-radius: 24px;
+}
+
+.cf-error-boundary-label {
+  display: inline-block;
+  padding: 6px 12px;
+  margin-bottom: 14px;
+  border-radius: 20px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.cf-error-boundary-content h2 {
+  margin: 0 0 14px;
+  color: #0f172a;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.cf-error-boundary-content p {
+  margin: 0 0 28px;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.cf-error-boundary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.cf-error-boundary-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.cf-error-retry-button {
+  background: #4f46e5;
+  color: #ffffff;
+  border: 1px solid #4f46e5;
+}
+
+.cf-error-retry-button:hover {
+  background: #4338ca;
+}
+
+.cf-error-secondary-button {
+  background: #ffffff;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+}
+
+.cf-error-secondary-button:hover {
+  background: #f1f5f9;
+}
+
+.cf-error-boundary-actions button:focus-visible {
+  outline: 3px solid #818cf8;
+  outline-offset: 3px;
+}
+
+.cf-error-boundary-footer {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #e2e8f0;
+  color: #64748b;
+  font-size: 12px;
+}
+
+/* Dark mode */
+
+html[data-theme="dark"] .cf-error-boundary-content {
+  background: #1e293b;
+  border-color: #334155;
+  box-shadow: none;
+}
+
+html[data-theme="dark"] .cf-error-boundary-icon,
+html[data-theme="dark"] .cf-error-boundary-label {
+  background: #450a0a;
+  color: #fca5a5;
+}
+
+html[data-theme="dark"] .cf-error-boundary-content h2 {
+  color: #f8fafc;
+}
+
+html[data-theme="dark"] .cf-error-boundary-content p {
+  color: #cbd5e1;
+}
+
+html[data-theme="dark"] .cf-error-secondary-button {
+  background: #334155;
+  color: #e2e8f0;
+  border-color: #475569;
+}
+
+html[data-theme="dark"] .cf-error-secondary-button:hover {
+  background: #475569;
+}
+
+html[data-theme="dark"] .cf-error-boundary-footer {
+  border-color: #334155;
+  color: #94a3b8;
+}
+
+/* Reduced motion */
+
+html.cf-reduce-motion .cf-error-boundary-actions button {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cf-error-boundary-actions button {
+    transition: none;
+  }
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+  .cf-error-boundary {
+    padding: 16px;
+  }
+
+  .cf-error-boundary-content {
+    padding: 28px 20px;
+  }
+
+  .cf-error-boundary-content h2 {
+    font-size: 23px;
+  }
+
+  .cf-error-boundary-actions {
+    flex-direction: column;
+  }
+
+  .cf-error-boundary-actions button {
+    width: 100%;
+  }
+}

@@ -1,13 +1,9 @@
 
-import * as pdfjsLib from 'pdfjs-dist'
-import pdfWorker from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
-import mammoth from 'mammoth/mammoth.browser'
 
 // ========================================
 // PDF WORKER CONFIGURATION
 // ========================================
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorker
 
 // ========================================
 // FILE CONFIGURATION
@@ -148,8 +144,15 @@ export function cleanResumeText(text) {
 // ========================================
 
 export async function extractPDFText(file) {
-  const arrayBuffer =
-    await file.arrayBuffer()
+  const [pdfjsLib, workerModule] = await Promise.all([
+    import('pdfjs-dist'),
+    import('pdfjs-dist/build/pdf.worker.min.mjs?url'),
+  ])
+
+  pdfjsLib.GlobalWorkerOptions.workerSrc =
+    workerModule.default
+
+  const arrayBuffer = await file.arrayBuffer()
 
   const loadingTask = pdfjsLib.getDocument({
     data: new Uint8Array(arrayBuffer),
@@ -158,7 +161,6 @@ export async function extractPDFText(file) {
 
   try {
     const pdf = await loadingTask.promise
-
     const pages = []
 
     for (
@@ -166,11 +168,8 @@ export async function extractPDFText(file) {
       pageNumber <= pdf.numPages;
       pageNumber++
     ) {
-      const page =
-        await pdf.getPage(pageNumber)
-
-      const textContent =
-        await page.getTextContent()
+      const page = await pdf.getPage(pageNumber)
+      const textContent = await page.getTextContent()
 
       const pageText = textContent.items
         .map((item) => {
@@ -187,9 +186,7 @@ export async function extractPDFText(file) {
     }
 
     return {
-      text: cleanResumeText(
-        pages.join('\n\n')
-      ),
+      text: cleanResumeText(pages.join('\n\n')),
       pageCount: pdf.numPages,
     }
   } finally {
@@ -197,18 +194,26 @@ export async function extractPDFText(file) {
   }
 }
 
+
+
 // ========================================
 // EXTRACT TEXT FROM DOCX
 // ========================================
 
-export async function extractDOCXText(file) {
-  const arrayBuffer =
-    await file.arrayBuffer()
 
-  const result =
-    await mammoth.extractRawText({
-      arrayBuffer,
-    })
+export async function extractDOCXText(file) {
+  const mammothModule = await import(
+    'mammoth/mammoth.browser'
+  )
+
+  const mammoth =
+    mammothModule.default ?? mammothModule
+
+  const arrayBuffer = await file.arrayBuffer()
+
+  const result = await mammoth.extractRawText({
+    arrayBuffer,
+  })
 
   return {
     text: cleanResumeText(result.value),
