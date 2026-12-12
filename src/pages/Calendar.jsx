@@ -1,6 +1,6 @@
 
 import { useState } from 'react'
-
+import CalendarReminders from '../components/CalendarReminders'
 import FullCalendar from '@fullcalendar/react'
 import dayGridPlugin from '@fullcalendar/react/daygrid'
 import timeGridPlugin from '@fullcalendar/react/timegrid'
@@ -225,6 +225,7 @@ function Calendar() {
       {/* Statistics */}
 
       <CalendarStats />
+      <CalendarReminders onEdit={handleEditEvent} />
 
       {/* Calendar Instructions */}
 
@@ -287,13 +288,7 @@ function Calendar() {
             center: 'title',
             right: 'dayGridMonth,timeGridWeek,timeGridDay',
           }}
-
-          buttonText={{
-            today: 'Today',
-            month: 'Month',
-            week: 'Week',
-            day: 'Day',
-          }}
+         
 
           events={calendarEvents}
 

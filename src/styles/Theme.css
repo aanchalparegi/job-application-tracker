@@ -1,0 +1,1339 @@
+
+/* ========================================
+   CAREERFLOW AI - GLOBAL THEME SYSTEM
+======================================== */
+
+/* ========================================
+   LIGHT THEME
+======================================== */
+
+:root {
+  --cf-background: #f1f5f9;
+  --cf-surface: #ffffff;
+  --cf-surface-secondary: #f8fafc;
+  --cf-surface-hover: #f1f5f9;
+
+  --cf-text-primary: #0f172a;
+  --cf-text-secondary: #475569;
+  --cf-text-muted: #64748b;
+
+  --cf-border: #e2e8f0;
+  --cf-input-background: #ffffff;
+
+  --cf-primary: #6366f1;
+  --cf-primary-hover: #4f46e5;
+  --cf-primary-light: #eef2ff;
+
+  --cf-success: #16a34a;
+  --cf-success-light: #dcfce7;
+
+  --cf-warning: #d97706;
+  --cf-warning-light: #fef3c7;
+
+  --cf-danger: #dc2626;
+  --cf-danger-light: #fee2e2;
+
+  --cf-info: #2563eb;
+  --cf-info-light: #dbeafe;
+
+  --cf-shadow:
+    0 2px 8px rgba(15, 23, 42, 0.05);
+
+  --cf-modal-overlay:
+    rgba(15, 23, 42, 0.55);
+
+  --cf-scrollbar-track: #f1f5f9;
+  --cf-scrollbar-thumb: #cbd5e1;
+
+  --cf-page-padding: 30px;
+  --cf-card-padding: 24px;
+  --cf-section-gap: 24px;
+  --cf-card-radius: 14px;
+}
+
+/* ========================================
+   DARK THEME
+======================================== */
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --cf-background: #0f172a;
+  --cf-surface: #1e293b;
+  --cf-surface-secondary: #172033;
+  --cf-surface-hover: #334155;
+
+  --cf-text-primary: #f1f5f9;
+  --cf-text-secondary: #cbd5e1;
+  --cf-text-muted: #94a3b8;
+
+  --cf-border: #334155;
+  --cf-input-background: #0f172a;
+
+  --cf-primary: #818cf8;
+  --cf-primary-hover: #6366f1;
+  --cf-primary-light: #312e81;
+
+  --cf-success: #4ade80;
+  --cf-success-light: #14532d;
+
+  --cf-warning: #fbbf24;
+  --cf-warning-light: #78350f;
+
+  --cf-danger: #f87171;
+  --cf-danger-light: #7f1d1d;
+
+  --cf-info: #60a5fa;
+  --cf-info-light: #1e3a8a;
+
+  --cf-shadow:
+    0 2px 10px rgba(0, 0, 0, 0.2);
+
+  --cf-modal-overlay:
+    rgba(0, 0, 0, 0.75);
+
+  --cf-scrollbar-track: #0f172a;
+  --cf-scrollbar-thumb: #475569;
+}
+
+/* ========================================
+   GLOBAL BACKGROUND
+======================================== */
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  background: var(--cf-background);
+  color: var(--cf-text-primary);
+}
+
+.cf-layout,
+.cf-main-content {
+  background: var(--cf-background);
+  color: var(--cf-text-primary);
+}
+
+.cf-main-content {
+  padding: var(--cf-page-padding);
+  min-width: 0;
+}
+
+/* ========================================
+   SHARED CARDS AND PANELS
+======================================== */
+
+html[data-theme="dark"] :is(
+  .cf-stat-card,
+  .cf-applications-panel,
+  .cf-application-card,
+  .cf-kanban-card,
+  .cf-kanban-column,
+  .cf-calendar-panel,
+  .cf-calendar-reminders,
+  .cf-resume-upload-panel,
+  .cf-settings-panel
+) {
+  background: var(--cf-surface);
+  border-color: var(--cf-border);
+  color: var(--cf-text-primary);
+  box-shadow: var(--cf-shadow);
+}
+
+/* ========================================
+   GLOBAL TYPOGRAPHY
+======================================== */
+
+html[data-theme="dark"] .cf-main-content :is(
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6
+) {
+  color: var(--cf-text-primary);
+}
+
+html[data-theme="dark"] .cf-main-content :is(
+  p,
+  label,
+  small
+) {
+  color: var(--cf-text-secondary);
+}
+
+html[data-theme="dark"] :is(
+  .cf-stat-card-value,
+  .cf-position-info,
+  .cf-reminder-card-title
+) {
+  color: var(--cf-text-primary);
+}
+
+/* ========================================
+   FORM ELEMENTS
+======================================== */
+
+html[data-theme="dark"] .cf-main-content :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea
+) {
+  background: var(--cf-input-background);
+  color: var(--cf-text-primary);
+  border-color: var(--cf-border);
+}
+
+html[data-theme="dark"] .cf-main-content
+  input::placeholder,
+html[data-theme="dark"] .cf-main-content
+  textarea::placeholder {
+  color: var(--cf-text-muted);
+}
+
+html[data-theme="dark"] .cf-main-content
+  select option {
+  background: var(--cf-surface);
+  color: var(--cf-text-primary);
+}
+
+/* ========================================
+   SECONDARY BUTTONS
+======================================== */
+
+html[data-theme="dark"] :is(
+  .cf-secondary-button,
+  .cf-settings-secondary-button,
+  .cf-action-button,
+  .cf-view-toggle
+) {
+  background: var(--cf-surface-secondary);
+  color: var(--cf-text-secondary);
+  border-color: var(--cf-border);
+}
+
+html[data-theme="dark"] :is(
+  .cf-secondary-button,
+  .cf-settings-secondary-button,
+  .cf-action-button
+):hover {
+  background: var(--cf-surface-hover);
+}
+
+/* ========================================
+   TABLES
+======================================== */
+
+html[data-theme="dark"] .cf-main-content table {
+  color: var(--cf-text-primary);
+  background: var(--cf-surface);
+}
+
+html[data-theme="dark"] .cf-main-content th {
+  background: var(--cf-surface-secondary);
+  color: var(--cf-text-secondary);
+  border-color: var(--cf-border);
+}
+
+html[data-theme="dark"] .cf-main-content td {
+  color: var(--cf-text-secondary);
+  border-color: var(--cf-border);
+}
+
+html[data-theme="dark"] .cf-main-content
+  tbody tr:hover {
+  background: var(--cf-surface-hover);
+}
+
+/* ========================================
+   STATUS BADGES
+======================================== */
+
+html[data-theme="dark"] .status-badge.applied {
+  background: var(--cf-primary-light);
+  color: #c7d2fe;
+}
+
+html[data-theme="dark"] .status-badge.interview {
+  background: var(--cf-warning-light);
+  color: var(--cf-warning);
+}
+
+html[data-theme="dark"] .status-badge.offer {
+  background: var(--cf-success-light);
+  color: var(--cf-success);
+}
+
+html[data-theme="dark"] .status-badge.rejected {
+  background: var(--cf-danger-light);
+  color: var(--cf-danger);
+}
+
+/* ========================================
+   PRIORITY BADGES
+======================================== */
+
+html[data-theme="dark"] .priority-badge.high {
+  background: var(--cf-danger-light);
+  color: var(--cf-danger);
+}
+
+html[data-theme="dark"] .priority-badge.medium {
+  background: var(--cf-warning-light);
+  color: var(--cf-warning);
+}
+
+html[data-theme="dark"] .priority-badge.low {
+  background: var(--cf-success-light);
+  color: var(--cf-success);
+}
+
+/* ========================================
+   MODALS
+======================================== */
+
+html[data-theme="dark"] :is(
+  .cf-modal-overlay,
+  .cf-event-modal-overlay
+) {
+  background: var(--cf-modal-overlay);
+}
+
+html[data-theme="dark"] :is(
+  .cf-modal,
+  .cf-event-modal
+) {
+  background: var(--cf-surface);
+  color: var(--cf-text-primary);
+  border-color: var(--cf-border);
+}
+
+html[data-theme="dark"] :is(
+  .cf-modal-header,
+  .cf-modal-footer,
+  .cf-event-modal-header,
+  .cf-event-modal-footer
+) {
+  background: var(--cf-surface);
+  border-color: var(--cf-border);
+}
+
+/* ========================================
+   RECHARTS
+======================================== */
+
+html[data-theme="dark"] .recharts-cartesian-grid line {
+  stroke: var(--cf-border);
+}
+
+html[data-theme="dark"] .recharts-cartesian-axis-tick-value {
+  fill: var(--cf-text-muted);
+}
+
+html[data-theme="dark"] .recharts-legend-item-text {
+  color: var(--cf-text-secondary) !important;
+}
+
+html[data-theme="dark"] .recharts-default-tooltip {
+  background: var(--cf-surface) !important;
+  border-color: var(--cf-border) !important;
+  color: var(--cf-text-primary) !important;
+}
+
+html[data-theme="dark"] .recharts-tooltip-label {
+  color: var(--cf-text-primary) !important;
+}
+
+/* ========================================
+   SCROLLBARS
+======================================== */
+
+html {
+  scrollbar-color:
+    var(--cf-scrollbar-thumb)
+    var(--cf-scrollbar-track);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cf-scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--cf-scrollbar-thumb);
+  border-radius: 10px;
+}
+
+/* ========================================
+   COMPACT MODE
+======================================== */
+
+html.cf-compact-mode {
+  --cf-page-padding: 18px;
+  --cf-card-padding: 16px;
+  --cf-section-gap: 16px;
+  --cf-card-radius: 10px;
+}
+
+html.cf-compact-mode .cf-main-content {
+  padding: var(--cf-page-padding);
+}
+
+html.cf-compact-mode :is(
+  .cf-stat-card,
+  .cf-application-card,
+  .cf-kanban-card,
+  .cf-calendar-panel,
+  .cf-calendar-reminders,
+  .cf-resume-upload-panel
+) {
+  padding: var(--cf-card-padding);
+  border-radius: var(--cf-card-radius);
+}
+
+html.cf-compact-mode .cf-main-content :is(
+  th,
+  td
+) {
+  padding-top: 9px;
+  padding-bottom: 9px;
+}
+
+html.cf-compact-mode .cf-nav-link {
+  padding-top: 9px;
+  padding-bottom: 9px;
+}
+
+html.cf-compact-mode .cf-sidebar-nav {
+  gap: 4px;
+}
+
+/* ========================================
+   REDUCED MOTION PREFERENCE
+======================================== */
+
+html.cf-reduce-motion {
+  scroll-behavior: auto !important;
+}
+
+html.cf-reduce-motion *,
+html.cf-reduce-motion *::before,
+html.cf-reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* ========================================
+   OPERATING SYSTEM REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ========================================
+   KEYBOARD ACCESSIBILITY
+======================================== */
+
+:where(
+  button,
+  a,
+  input,
+  select,
+  textarea,
+  [tabindex]
+):focus-visible {
+  outline: 2px solid var(--cf-primary);
+  outline-offset: 3px;
+}
+
+/* ========================================
+   RESPONSIVE APPEARANCE
+======================================== */
+
+@media (max-width: 768px) {
+  :root {
+    --cf-page-padding: 16px;
+    --cf-card-padding: 18px;
+    --cf-section-gap: 16px;
+  }
+
+  html.cf-compact-mode {
+    --cf-page-padding: 12px;
+    --cf-card-padding: 12px;
+    --cf-section-gap: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --cf-page-padding: 12px;
+    --cf-card-padding: 14px;
+  }
+
+  html.cf-compact-mode {
+    --cf-page-padding: 8px;
+    --cf-card-padding: 10px;
+  }
+}
+
+/* ========================================
+   PAGE-SPECIFIC DARK MODE
+======================================== */
+
+/* ========================================
+   DASHBOARD
+======================================== */
+
+html[data-theme="dark"] :is(
+  .cf-chart-card,
+  .cf-recent-card,
+  .cf-stat-card
+) {
+  background: var(--cf-surface);
+  border-color: var(--cf-border);
+  box-shadow: var(--cf-shadow);
+}
+
+html[data-theme="dark"] :is(
+  .cf-stat-value,
+  .cf-stat-title,
+  .cf-stat-card-title
+) {
+  color: var(--cf-text-primary);
+}
+
+html[data-theme="dark"] :is(
+  .cf-dashboard-subtitle,
+  .cf-stat-description,
+  .cf-empty-chart
+) {
+  color: var(--cf-text-muted);
+}
+
+html[data-theme="dark"] .cf-recent-header {
+  border-color: var(--cf-border);
+}
+
+html[data-theme="dark"] .cf-recent-table tr {
+  border-color: var(--cf-border);
+}
+
+html[data-theme="dark"] .cf-view-all {
+  color: var(--cf-primary);
+}
+
+/* ========================================
+   APPLICATION MANAGEMENT
+======================================== */
+
+html[data-theme="dark"] :is(
+  .cf-applications-panel,
+  .cf-application-card,
+  .cf-filter-toolbar,
+  .cf-search-box
+) {
+  background: var(--cf-surface);
+  border-color: var(--cf-border);
+  color: var(--cf-text-primary);
+}
+
+html[data-theme="dark"] :is(
+  .cf-position-info,
+  .cf-card-heading
+) {
+  color: var(--cf-text-primary);
+}
+
+html[data-theme="dark"] :is(
+  .cf-job-location,
+  .cf-applications-subtitle,
+  .cf-results-summary,
+  .cf-card-detail,
+  .cf-applications-empty
+) {
+  color: var(--cf-text-muted);
+}
+
+html[data-theme="dark"] :is(
+  .cf-card-notes,
+  .cf-view-toggle
+) {
+  background: var(--cf-surface-secondary);
+  border-color: var(--cf-border);
+  color: var(--cf-text-secondary);
+}
+
+html[data-theme="dark"] .cf-company-avatar {
+  background: var(--cf-primary-light);
+  color: #c7d2fe;
+}
+
+html[data-theme="dark"] .cf-search-box input {
+  background: transparent;
+}
+
+html[data-theme="dark"] .cf-view-button {
+  color: var(--cf-text-secondary);
+}
+
+html[data-theme="dark"] .cf-view-button.active {
+  background: var(--cf-primary-hover);
+  color: #ffffff;
+}
+
+html[data-theme="dark"] :is(
+  .cf-clear-filters,
+  .cf-card-job-link,
+  .cf-edit-action
+) {
+  color: var(--cf-primary);
+}
+
+html[data-theme="dark"] .cf-delete-action {
+  color: var(--cf-danger);
+}
+
+html[data-theme="dark"] .cf-application-table tr {
+  border-color: var(--cf-border);
+}
+
+html[data-theme="dark"] .cf-icon-button {
+  background: var(--cf-surface-secondary);
+  color: var(--cf-text-secondary);
+  border-color: var(--cf-border);
+}
+
+/* ========================================
+   KANBAN PIPELINE
+======================================== */
+
+html[data-theme="dark"] .cf-kanban-column {
+  background: var(--cf-surface-secondary);
+  border-color: var(--cf-border);
+}
+
+html[data-theme="dark"] .cf-kanban-card {
+  background: var(--cf-surface);
+  border-color: var(--cf-border);
+  box-shadow: var(--cf-shadow);
+}
+
+html[data-theme="dark"] .cf-kanban-column-active {
+  background: #24264d;
+  border-color: var(--cf-primary);
+}
+
+html[data-theme="dark"] :is(
+  .cf-kanban-column-count,
+  .cf-pipeline-total
+) {
+  background: var(--cf-surface-hover);
+  color: var(--cf-text-secondary);
+  border-color: var(--cf-border);
+}
+
+html[data-theme="dark"] .cf-kanban-company-avatar {
+  background: var(--cf-primary-light);
+  color: #c7d2fe;
+}
+
+html[data-theme="dark"] :is(
+  .cf-kanban-card-notes,
+  .cf-kanban-empty
+) {
+  background: var(--cf-surface-secondary);
+  border-color: var(--cf-border);
+  color: var(--cf-text-muted);
+}
+
+html[data-theme="dark"] :is(
+  .cf-kanban-detail,
+  .cf-pipeline-subtitle,
+  .cf-pipeline-footer,
+  .cf-drag-handle
+) {
+  color: var(--cf-text-muted);
+}
+
+html[data-theme="dark"] .cf-drag-handle:hover {
+  background: var(--cf-surface-hover);
+  color: var(--cf-text-primary);
+}
+
+html[data-theme="dark"] :is(
+  .cf-pipeline-info,
+  .cf-pipeline-announcement
+) {
+  background: #1e293b;
+  border-color: #3730a3;
+  color: #c7d2fe;
+}
+
+/* ========================================
+   CAREER CALENDAR
+======================================== */
+
+html[data-theme="dark"] :is(
+  .cf-calendar-panel,
+  .cf-upcoming-events-panel,
+  .cf-upcoming-event,
+  .cf-event-details-modal
+) {
+  background: var(--cf-surface);
+  border-color: var(--cf-border);
+  color: var(--cf-text-primary);
+}
+
+html[data-theme="dark"] :is(
+  .cf-calendar-info,
+  .cf-event-date-badge,
+  .cf-event-section-count
+) {
+  background: var(--cf-surface-secondary);
+  border-color: var(--cf-border);
+  color: var(--cf-text-secondary);
+}
+
+html[data-theme="dark"] :is(
+  .cf-calendar-subtitle,
+  .cf-calendar-legend-item,
+  .cf-event-company,
+  .cf-event-meta,
+  .cf-events-empty
+) {
+  color: var(--cf-text-muted);
+}
+
+html[data-theme="dark"] .cf-upcoming-event-notes {
+  background: var(--cf-surface-secondary);
+  color: var(--cf-text-secondary);
+  border-color: var(--cf-border);
+}
+
+html[data-theme="dark"] :is(
+  .cf-event-action-button,
+  .cf-event-close-button,
+  .cf-event-cancel-button
+) {
+  background: var(--cf-surface-secondary);
+  color: var(--cf-text-secondary);
+  border-color: var(--cf-border);
+}
+
+html[data-theme="dark"] :is(
+  .cf-event-action-button,
+  .cf-event-close-button,
+  .cf-event-cancel-button
+):hover {
+  background: var(--cf-surface-hover);
+}
+
+html[data-theme="dark"] .cf-event-overdue {
+  border-color: var(--cf-danger);
+}
+
+html[data-theme="dark"] .cf-overdue-label {
+  background: var(--cf-danger-light);
+  color: var(--cf-danger);
+}
+
+html[data-theme="dark"] .cf-event-meeting-link {
+  color: var(--cf-primary);
+}
+
+html[data-theme="dark"] .cf-event-delete-button {
+  color: var(--cf-danger);
+}
+
+/* ========================================
+   CAREER ANALYTICS
+======================================== */
+
+html[data-theme="dark"] :is(
+  .cf-analytics-filters,
+  .cf-analytics-chart-panel,
+  .cf-analytics-insights-panel,
+  .cf-top-companies-panel
+) {
+  background: var(--cf-surface);
+  border-color: var(--cf-border);
+  box-shadow: var(--cf-shadow);
+}
+
+html[data-theme="dark"] :is(
+  .cf-analytics-filter-header,
+  .cf-analytics-filter-results,
+  .cf-analytics-chart-header,
+  .cf-company-ranking-card,
+  .cf-insights-footer
+) {
+  border-color: var(--cf-border);
+}
+
+html[data-theme="dark"] :is(
+  .cf-analytics-chart-note,
+  .cf-analytics-legend-label,
+  .cf-analytics-empty-chart,
+  .cf-analytics-footer,
+  .cf-company-stat
+) {
+  color: var(--cf-text-muted);
+}
+
+html[data-theme="dark"] :is(
+  .cf-analytics-legend-value,
+  .cf-analytics-donut-center,
+  .cf-company-ranking-total
+) {
+  color: var(--cf-text-primary);
+}
+
+html[data-theme="dark"] :is(
+  .cf-analytics-info-banner,
+  .cf-analytics-active-filter
+) {
+  background: #24264d;
+  border-color: #3730a3;
+  color: #c7d2fe;
+}
+
+html[data-theme="dark"] :is(
+  .cf-analytics-reset-button,
+  .cf-company-ranking-card,
+  .cf-company-rank
+) {
+  background: var(--cf-surface-secondary);
+  border-color: var(--cf-border);
+  color: var(--cf-text-secondary);
+}
+
+html[data-theme="dark"] .cf-company-ranking-avatar {
+  background: var(--cf-primary-light);
+  color: #c7d2fe;
+}
+
+html[data-theme="dark"] .cf-company-progress-track {
+  background: var(--cf-surface-hover);
+}
+
+html[data-theme="dark"] .cf-insight-card {
+  background: var(--cf-surface-secondary);
+  border-color: var(--cf-border);
+}
+
+html[data-theme="dark"] .cf-insight-success {
+  border-color: #166534;
+}
+
+html[data-theme="dark"] .cf-insight-warning {
+  border-color: #92400e;
+}
+
+html[data-theme="dark"] .cf-insight-info {
+  border-color: #3730a3;
+}
+
+html[data-theme="dark"] .cf-analytics-live-indicator {
+  background: var(--cf-success-light);
+  color: var(--cf-success);
+}
+
+/* ========================================
+   AI RESUME LAB - PANELS
+======================================== */
+
+html[data-theme="dark"] :is(
+  .cf-resume-feature-card,
+  .cf-resume-workflow,
+  .cf-resume-upload-panel,
+  .cf-job-description-panel,
+  .cf-resume-analyze-panel,
+  .cf-analysis-empty-panel,
+  .cf-analysis-summary-panel,
+  .cf-match-score-panel,
+  .cf-skills-analysis-panel,
+  .cf-resume-recommendations-panel
+) {
+  background: var(--cf-surface);
+  border-color: var(--cf-border);
+  color: var(--cf-text-primary);
+  box-shadow: var(--cf-shadow);
+}
+
+/* ========================================
+   AI RESUME LAB - UPLOAD
+======================================== */
+
+html[data-theme="dark"] :is(
+  .cf-resume-dropzone,
+  .cf-resume-file-card,
+  .cf-resume-file-stat,
+  .cf-resume-text-preview,
+  .cf-resume-processing
+) {
+  background: var(--cf-surface-secondary);
+  border-color: var(--cf-border);
+  color: var(--cf-text-secondary);
+}
+
+html[data-theme="dark"] .cf-resume-dropzone-active {
+  background: #24264d;
+  border-color: var(--cf-primary);
+}
+
+html[data-theme="dark"] :is(
+  .cf-resume-feature-icon,
+  .cf-resume-panel-icon,
+  .cf-resume-upload-icon,
+  .cf-resume-file-icon,
+  .cf-workflow-number,
+  .cf-analysis-empty-icon
+) {
+  background: var(--cf-primary-light);
+  color: #c7d2fe;
+}
+
+html[data-theme="dark"] :is(
+  .cf-resume-file-requirements,
+  .cf-resume-lab-footer,
+  .cf-resume-file-info,
+  .cf-workflow-arrow
+) {
+  color: var(--cf-text-muted);
+}
+
+html[data-theme="dark"] :is(
+  .cf-resume-reset-button,
+  .cf-resume-preview-button,
+  .cf-resume-replace-button,
+  .cf-job-clear-button
+) {
+  background: var(--cf-surface-secondary);
+  border-color: var(--cf-border);
+  color: var(--cf-text-secondary);
+}
+
+html[data-theme="dark"] .cf-resume-remove-button {
+  background: var(--cf-danger-light);
+  color: var(--cf-danger);
+}
+
+html[data-theme="dark"] .cf-resume-text-preview pre {
+  color: var(--cf-text-secondary);
+  background: transparent;
+}
+
+/* ========================================
+   AI RESUME LAB - JOB DESCRIPTION
+======================================== */
+
+html[data-theme="dark"] :is(
+  .cf-job-textarea-wrapper,
+  .cf-job-description-toolbar,
+  .cf-job-description-counter
+) {
+  background: var(--cf-surface-secondary);
+  border-color: var(--cf-border);
+  color: var(--cf-text-muted);
+}
+
+html[data-theme="dark"] .cf-job-description-textarea {
+  background: var(--cf-input-background);
+  color: var(--cf-text-primary);
+}
+
+html[data-theme="dark"] :is(
+  .cf-job-description-tip,
+  .cf-resume-privacy-note,
+  .cf-resume-limitations,
+  .cf-analysis-method-note,
+  .cf-analysis-privacy-footer
+) {
+  background: var(--cf-surface-secondary);
+  border-color: var(--cf-border);
+  color: var(--cf-text-secondary);
+}
+
+html[data-theme="dark"] :is(
+  .cf-job-validation-success,
+  .cf-resume-success-label
+) {
+  color: var(--cf-success);
+}
+
+html[data-theme="dark"] .cf-resume-error-message {
+  background: var(--cf-danger-light);
+  border-color: var(--cf-danger);
+  color: #fecaca;
+}
+
+/* ========================================
+   AI RESUME LAB - MATCH SCORE
+======================================== */
+
+html[data-theme="dark"] :is(
+  .cf-match-score-guide,
+  .cf-match-score-disclaimer,
+  .cf-match-score-pending,
+  .cf-analysis-summary-item
+) {
+  background: var(--cf-surface-secondary);
+  border-color: var(--cf-border);
+  color: var(--cf-text-secondary);
+}
+
+html[data-theme="dark"] .cf-match-score-center {
+  color: var(--cf-text-primary);
+}
+
+html[data-theme="dark"] :is(
+  .cf-match-score-label,
+  .cf-match-score-description,
+  .cf-score-guide-row
+) {
+  color: var(--cf-text-secondary);
+}
+
+html[data-theme="dark"]
+.cf-match-score-svg circle:first-child {
+  stroke: var(--cf-border);
+}
+
+/* ========================================
+   AI RESUME LAB - SKILLS ANALYSIS
+======================================== */
+
+html[data-theme="dark"] :is(
+  .cf-skills-stat,
+  .cf-skills-coverage,
+  .cf-skills-empty,
+  .cf-skills-improvement-tip
+) {
+  background: var(--cf-surface-secondary);
+  border-color: var(--cf-border);
+  color: var(--cf-text-secondary);
+}
+
+html[data-theme="dark"] .cf-skills-section {
+  border-color: var(--cf-border);
+}
+
+html[data-theme="dark"] .cf-skills-progress-track {
+  background: var(--cf-surface-hover);
+}
+
+html[data-theme="dark"] .cf-skill-tag {
+  background: var(--cf-surface-hover);
+  border-color: var(--cf-border);
+  color: var(--cf-text-primary);
+}
+
+html[data-theme="dark"] .cf-skill-tag.matched {
+  background: var(--cf-success-light);
+  color: var(--cf-success);
+  border-color: #166534;
+}
+
+html[data-theme="dark"] .cf-skill-tag.missing {
+  background: var(--cf-warning-light);
+  color: var(--cf-warning);
+  border-color: #92400e;
+}
+
+html[data-theme="dark"] :is(
+  .cf-skills-section-description,
+  .cf-skills-count
+) {
+  color: var(--cf-text-muted);
+}
+
+/* ========================================
+   AI RESUME LAB - RECOMMENDATIONS
+======================================== */
+
+html[data-theme="dark"] :is(
+  .cf-recommendation-card,
+  .cf-recommendation-summary-item,
+  .cf-resume-best-practices,
+  .cf-recommendations-empty
+) {
+  background: var(--cf-surface-secondary);
+  border-color: var(--cf-border);
+  color: var(--cf-text-secondary);
+}
+
+html[data-theme="dark"] .cf-recommendation-example {
+  background: #24264d;
+  border-color: #3730a3;
+  color: #c7d2fe;
+}
+
+html[data-theme="dark"] .cf-recommendation-number {
+  background: var(--cf-primary-light);
+  color: #c7d2fe;
+}
+
+html[data-theme="dark"] :is(
+  .cf-recommendation-category,
+  .cf-recommendation-description,
+  .cf-recommendation-actions
+) {
+  color: var(--cf-text-secondary);
+}
+
+html[data-theme="dark"] .cf-recommendation-title {
+  color: var(--cf-text-primary);
+}
+
+/* ========================================
+   COMPACT MODE - PAGE-SPECIFIC SPACING
+======================================== */
+
+html.cf-compact-mode :is(
+  .cf-chart-card,
+  .cf-recent-card,
+  .cf-analytics-chart-panel,
+  .cf-analytics-insights-panel,
+  .cf-top-companies-panel,
+  .cf-analytics-filters,
+  .cf-job-description-panel,
+  .cf-resume-feature-card,
+  .cf-resume-analyze-panel,
+  .cf-analysis-summary-panel,
+  .cf-match-score-panel,
+  .cf-skills-analysis-panel,
+  .cf-resume-recommendations-panel,
+  .cf-upcoming-events-panel
+) {
+  padding: var(--cf-card-padding);
+  border-radius: var(--cf-card-radius);
+}
+
+html.cf-compact-mode :is(
+  .cf-stats-grid,
+  .cf-charts-grid,
+  .cf-application-grid,
+  .cf-kanban-board,
+  .cf-calendar-stats,
+  .cf-analytics-kpi-grid,
+  .cf-analytics-charts-grid,
+  .cf-analytics-bottom-grid,
+  .cf-resume-feature-grid,
+  .cf-resume-input-grid,
+  .cf-analysis-results-grid
+) {
+  gap: var(--cf-section-gap);
+}
+
+html.cf-compact-mode :is(
+  .cf-dashboard-header,
+  .cf-applications-header,
+  .cf-pipeline-header,
+  .cf-calendar-header,
+  .cf-analytics-header,
+  .cf-resume-lab-header
+) {
+  margin-bottom: var(--cf-section-gap);
+}
+
+html.cf-compact-mode :is(
+  .cf-upcoming-event,
+  .cf-insight-card,
+  .cf-company-ranking-card,
+  .cf-recommendation-card
+) {
+  padding: 14px;
+}
+
+html.cf-compact-mode .cf-resume-dropzone {
+  padding: 24px 16px;
+}
+
+html.cf-compact-mode .cf-kanban-column {
+  padding: 12px;
+}
+
+html.cf-compact-mode .cf-kanban-column-content {
+  gap: 10px;
+}
+
+/* ========================================
+   DARK MODE - SHARED DIVIDERS
+======================================== */
+
+html[data-theme="dark"] :is(
+  .cf-section-header,
+  .cf-card-top,
+  .cf-card-details,
+  .cf-kanban-column-header,
+  .cf-kanban-card-header,
+  .cf-event-section-header,
+  .cf-resume-panel-header,
+  .cf-resume-file-stats,
+  .cf-skills-section-header,
+  .cf-recommendation-header
+) {
+  border-color: var(--cf-border);
+}
+
+html[data-theme="dark"] .cf-main-content hr {
+  border-color: var(--cf-border);
+}
+
+/* ========================================
+   DARK MODE - TEXT SELECTION
+======================================== */
+
+html[data-theme="dark"] ::selection {
+  background: #4338ca;
+  color: #ffffff;
+}
+
+
+/* ========================================
+   FULLCALENDAR V7 - MONARCH DARK THEME
+======================================== */
+
+html[data-theme="dark"] .cf-calendar-panel,
+html[data-theme="dark"] .cf-calendar-panel * {
+
+  /* Main calendar colors */
+
+  --fc-monarch-background: #1e293b;
+  --fc-monarch-foreground: #f1f5f9;
+  --fc-monarch-border: #334155;
+  --fc-monarch-strong-border: #475569;
+
+  /* Secondary surfaces */
+
+  --fc-monarch-muted: #172033;
+  --fc-monarch-muted-foreground: #94a3b8;
+
+  --fc-monarch-faint: #0f172a;
+  --fc-monarch-faint-foreground: #94a3b8;
+
+  --fc-monarch-strong: #334155;
+  --fc-monarch-strong-foreground: #e2e8f0;
+
+  --fc-monarch-stronger: #475569;
+  --fc-monarch-strongest: #64748b;
+
+  /* Primary navigation buttons */
+
+  --fc-monarch-primary: #4f46e5;
+  --fc-monarch-primary-foreground: #ffffff;
+  --fc-monarch-primary-over: #6366f1;
+  --fc-monarch-primary-down: #4338ca;
+
+  /* Secondary navigation buttons */
+
+  --fc-monarch-secondary: #334155;
+  --fc-monarch-secondary-foreground: #e2e8f0;
+  --fc-monarch-secondary-over: #475569;
+  --fc-monarch-secondary-down: #1e293b;
+
+  /* Tertiary buttons */
+
+  --fc-monarch-tertiary: #1e293b;
+  --fc-monarch-tertiary-foreground: #cbd5e1;
+  --fc-monarch-tertiary-over: #334155;
+  --fc-monarch-tertiary-down: #0f172a;
+
+  /* Selected calendar view */
+
+  --fc-monarch-selected: #4338ca;
+  --fc-monarch-selected-foreground: #ffffff;
+  --fc-monarch-selected-over: #4f46e5;
+  --fc-monarch-selected-down: #3730a3;
+
+  /* Calendar events */
+
+  --fc-monarch-event: #6366f1;
+  --fc-monarch-event-contrast: #ffffff;
+
+  /* Today and selection highlighting */
+
+  --fc-monarch-highlight: rgba(99, 102, 241, 0.15);
+  --fc-monarch-now: #f87171;
+
+  /* Popovers */
+
+  --fc-monarch-popover: #1e293b;
+  --fc-monarch-popover-foreground: #f1f5f9;
+
+  /* Accessibility */
+
+  --fc-monarch-outline: #818cf8;
+  --fc-monarch-ring-color: #818cf8;
+
+}
+
+/* ========================================
+   CALENDAR PANEL APPEARANCE
+======================================== */
+
+html[data-theme="dark"] .cf-calendar-panel {
+  background: var(--cf-surface);
+  color: var(--cf-text-primary);
+  border-color: var(--cf-border);
+  color-scheme: dark;
+}
+
+/* ========================================
+   CALENDAR LEGEND
+======================================== */
+
+html[data-theme="dark"] .cf-calendar-legend {
+  border-color: var(--cf-border);
+}
+
+html[data-theme="dark"] .cf-calendar-legend-item {
+  color: var(--cf-text-secondary);
+}
+
+/* ========================================
+   CALENDAR COMPACT MODE
+======================================== */
+
+html.cf-compact-mode .cf-calendar-panel {
+  padding: var(--cf-card-padding);
+}
+
+html.cf-compact-mode .cf-calendar-legend {
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+html.cf-compact-mode .cf-calendar-header {
+  margin-bottom: 16px;
+}
+
+/* ========================================
+   CALENDAR REDUCED MOTION
+======================================== */
+
+html.cf-reduce-motion .cf-calendar-panel *,
+html.cf-reduce-motion .cf-calendar-panel *::before,
+html.cf-reduce-motion .cf-calendar-panel *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}

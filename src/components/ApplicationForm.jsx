@@ -2,13 +2,15 @@
 import { useState } from 'react'
 import { X, Save } from 'lucide-react'
 import '../styles/Applications.css'
+import { useSettings } from '../context/SettingsContext'
 
 function ApplicationForm({ application, onSave, onClose }) {
-  const [formData, setFormData] = useState({
+    const { preferences } = useSettings()
+    const [formData, setFormData] = useState({
     jobTitle: application?.jobTitle || '',
     company: application?.company || '',
-    status: application?.status || 'Applied',
-    priority: application?.priority || 'Medium',
+   status: application?.status || preferences.defaultStatus,
+   priority: application?.priority || preferences.defaultPriority,
     applicationDate: application?.applicationDate || '',
     location: application?.location || '',
     salary: application?.salary || '',

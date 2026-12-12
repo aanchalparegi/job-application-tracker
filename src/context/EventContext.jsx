@@ -190,6 +190,7 @@ export function EventProvider({ children }) {
       value={{
         events,
         addEvent,
+          setEvents,
         updateEvent,
         deleteEvent,
         toggleEventCompletion,
@@ -197,6 +198,7 @@ export function EventProvider({ children }) {
         overdueEvents,
         eventStatistics,
       }}
+      
     >
       {children}
     </EventContext.Provider>

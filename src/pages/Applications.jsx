@@ -10,6 +10,7 @@ import {
   BriefcaseBusiness,
   SlidersHorizontal,
 } from 'lucide-react'
+import { useSettings } from '../context/SettingsContext'
 
 import { useApplications } from '../context/ApplicationContext'
 import ApplicationForm from '../components/ApplicationForm'
@@ -18,6 +19,7 @@ import ApplicationCard from '../components/ApplicationCard'
 import '../styles/Applications.css'
 
 function Applications() {
+  const { preferences } = useSettings()
   const {
     applications,
     addApplication,
@@ -32,8 +34,9 @@ function Applications() {
   const [statusFilter, setStatusFilter] = useState('All')
   const [priorityFilter, setPriorityFilter] = useState('All')
   const [sortBy, setSortBy] = useState('newest')
-  const [viewMode, setViewMode] = useState('table')
-
+const [viewMode, setViewMode] = useState(
+  preferences.defaultView
+)
   // Open form for a new application
   const handleAdd = () => {
     setEditingApplication(null)
@@ -69,14 +72,22 @@ function Applications() {
 
   // Delete with confirmation
   const handleDelete = (application) => {
+
+  if (preferences.confirmBeforeDelete) {
+
     const confirmed = window.confirm(
-      `Are you sure you want to delete "${application.jobTitle}" at ${application.company}?`
+      `Are you sure you want to delete your application for ${application.jobTitle} at ${application.company}?`
     )
 
-    if (confirmed) {
-      deleteApplication(application.id)
+    if (!confirmed) {
+      return
     }
+
   }
+
+  deleteApplication(application.id)
+
+}
 
   // Search and filter applications
   const filteredApplications = applications.filter((application) => {

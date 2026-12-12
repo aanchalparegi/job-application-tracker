@@ -1,26 +1,23 @@
 
-import {
-  BrowserRouter,
-  Routes,
-  Route,
-} from 'react-router-dom'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
 
 import MainLayout from './layouts/MainLayout'
-
+import './styles/Theme.css'
 import Dashboard from './pages/Dashboard'
 import Applications from './pages/Applications'
 import Pipeline from './pages/Pipeline'
 import Calendar from './pages/Calendar'
 import Analytics from './pages/Analytics'
 import ResumeLab from './pages/ResumeLab'
+import Settings from './pages/Settings'
 
-import {
-  ApplicationProvider,
-} from './context/ApplicationContext'
+import { ApplicationProvider } from './context/ApplicationContext'
+import { EventProvider } from './context/EventContext'
+import { SettingsProvider } from './context/SettingsContext'
 
-import {
-  EventProvider,
-} from './context/EventContext'
+// ========================================
+// FALLBACK PAGE
+// ========================================
 
 function ComingSoon({ title }) {
   return (
@@ -34,71 +31,77 @@ function ComingSoon({ title }) {
   )
 }
 
+// ========================================
+// MAIN APPLICATION
+// ========================================
+
 function App() {
   return (
-    <ApplicationProvider>
+    <SettingsProvider>
 
-      <EventProvider>
+      <ApplicationProvider>
 
-        <BrowserRouter>
+        <EventProvider>
 
-          <Routes>
+          <BrowserRouter>
 
-            <Route element={<MainLayout />}>
+            <Routes>
 
-              <Route
-                index
-                element={<Dashboard />}
-              />
+              <Route element={<MainLayout />}>
 
-              <Route
-                path="applications"
-                element={<Applications />}
-              />
+                <Route
+                  index
+                  element={<Dashboard />}
+                />
 
-              <Route
-                path="pipeline"
-                element={<Pipeline />}
-              />
+                <Route
+                  path="applications"
+                  element={<Applications />}
+                />
 
-              <Route
-                path="calendar"
-                element={<Calendar />}
-              />
+                <Route
+                  path="pipeline"
+                  element={<Pipeline />}
+                />
 
-              <Route
-                path="analytics"
-                element={<Analytics />}
-              />
+                <Route
+                  path="calendar"
+                  element={<Calendar />}
+                />
 
-             <Route
-              path="resume-lab"
-              element={<ResumeLab />}
-              />
+                <Route
+                  path="analytics"
+                  element={<Analytics />}
+                />
 
-              <Route
-                path="settings"
-                element={
-                  <ComingSoon title="Settings" />
-                }
-              />
+                <Route
+                  path="resume-lab"
+                  element={<ResumeLab />}
+                />
 
-              <Route
-                path="*"
-                element={
-                  <ComingSoon title="Page Not Found" />
-                }
-              />
+                <Route
+                  path="settings"
+                  element={<Settings />}
+                />
 
-            </Route>
+                <Route
+                  path="*"
+                  element={
+                    <ComingSoon title="Page Not Found" />
+                  }
+                />
 
-          </Routes>
+              </Route>
 
-        </BrowserRouter>
+            </Routes>
 
-      </EventProvider>
+          </BrowserRouter>
 
-    </ApplicationProvider>
+        </EventProvider>
+
+      </ApplicationProvider>
+
+    </SettingsProvider>
   )
 }
 
